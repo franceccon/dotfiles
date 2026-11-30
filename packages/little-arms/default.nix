@@ -113,6 +113,10 @@ rustPlatform.buildRustPackage {
       --replace-fail \
         'builder.include_dir(vt_dir.join("include")).build();' \
         $'builder.include_dir(vt_dir.join("include")).build();\n    if vt_lib.join("libghostty-vt.a").is_file() { println!("cargo::rustc-link-lib=static=ghostty-vt"); }'
+    substituteInPlace app/src/main.rs \
+      --replace-fail \
+        'std::env::set_var("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1");' \
+        ""
   '';
 
   preBuild = ''
