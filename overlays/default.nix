@@ -50,6 +50,7 @@ self: super: {
   mailspring = super.callPackage ../packages/mailspring { };
   tldraw = super.callPackage ../packages/tldraw { };
   rex-rune-bin = super.callPackage ../packages/rex-rune-bin { };
+  little-arms = super.callPackage ../packages/little-arms { };
   kaya-go = super.callPackage ../packages/kaya-go { };
   katrain = super.callPackage ../packages/katrain { };
   darktable = super.callPackage ../packages/darktable { withAi = true; };

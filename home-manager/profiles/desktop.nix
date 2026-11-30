@@ -139,6 +139,7 @@
     cherry-studio
     tldraw
     rex-rune-bin
+    little-arms
     # photo
     nufraw-thumbnailer
     art
