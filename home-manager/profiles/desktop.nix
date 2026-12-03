@@ -102,6 +102,7 @@
     otel-tui
     opencode2
     cloudflared
+    leaf-bin
 
     # office
     anki-bin

@@ -178,6 +178,7 @@
             smile = pkgs.smile;
             tldraw = pkgs.tldraw;
             rex-rune-bin = pkgs.rex-rune-bin;
+            leaf-bin = pkgs.leaf-bin;
             little-arms = pkgs.little-arms;
             kaya-go = pkgs.kaya-go;
             katrain = pkgs.katrain;
