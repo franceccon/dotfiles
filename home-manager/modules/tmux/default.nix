@@ -32,6 +32,9 @@ in
 
         set-window-option -g window-status-current-style fg=#1e66f5
         set-window-option -g mouse on
+
+        set-option -g set-titles on
+        set-option -g set-titles-string "#{pane_title}"
       '';
     };
   };
