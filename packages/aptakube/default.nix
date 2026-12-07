@@ -2,11 +2,11 @@
 
 stdenv.mkDerivation rec {
   name = "aptakube";
-  version = "1.22.3";
+  version = "1.23.1";
 
   src = fetchurl {
     url = "https://github.com/aptakube/aptakube/releases/download/${version}/aptakube_${version}_amd64.deb";
-    sha256 = "sha256-JutPrNBVCKVvYjrmaRhmpUl7Sq+5pBgYoIDWLZN2qbw=";
+    sha256 = "sha256-9IPIguYIfGYeF4lNTFmzZCTFG4lS3SBgEBkvI1puIRY=";
   };
 
   nativeBuildInputs = [
