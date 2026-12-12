@@ -39,6 +39,8 @@
     yubikey-manager
     easyeffects
     bitwarden-cli
+    v4l-utils
+    cameractrls-gtk4
 
     # cli
     btop
