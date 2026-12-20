@@ -14,9 +14,11 @@
   # Setup keyboard.
   services.xserver = {
     dpi = 160;
-    layout = "us";
-    xkbVariant = "dvorak";
-    xkbOptions = "ctrl:swapcaps,altwin:swap_alt_win";
+    xkb = {
+      layout = "us";
+      variant = "dvorak";
+      options = "ctrl:swapcaps,altwin:swap_alt_win";
+    };
   };
 
   # Setup trackpoint.
@@ -32,6 +34,7 @@
   };
 
   # Setup power management
+  services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;
     settings = {

@@ -130,7 +130,6 @@ in
 
     environment = {
       gnome.excludePackages = with pkgs; [
-        gnome-photos
         gnome-tour
         gnome-music
         epiphany
@@ -175,11 +174,11 @@ in
       nssmdns4 = true;
 
       # Disable broadcasting your own machine details
-      publish = {
-        enable = false;
-        addresses = false;
-        workstation = false;
-        userServices = false;
+      settings.publish = {
+        disable-publishing = true;
+        disable-user-service-publishing = true;
+        publish-addresses = false;
+        publish-workstation = false;
       };
     };
 

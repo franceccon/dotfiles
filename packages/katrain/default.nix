@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication rec {
 
   nativeBuildInputs = [ makeWrapper python3Packages.hatchling ];
 
+  pythonRelaxDeps = [ "chardet" ];
+
   propagatedBuildInputs = with python3Packages; [
     kivy
     kivymd

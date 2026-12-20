@@ -12,7 +12,7 @@ let
     hash = "sha256-WmST1Mv1bCJyLQ+Tah2Y2AvceXacDR+GxDElcCE7s+k=";
   };
 
-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+  appimageContents = appimageTools.extract { inherit pname version src; };
 in
 appimageTools.wrapType2 {
   inherit pname version src;

@@ -34,10 +34,8 @@
   };
 
   # Enable logitech mouse.
-  hardware.logitech.wireless = {
-    enable = true;
-    enableGraphical = true;
-  };
+  hardware.logitech.wireless.enable = true;
+  programs.solaar.enable = true;
 
   hardware.graphics = {
     enable32Bit = true;
@@ -62,7 +60,7 @@
   # vpn
   services.mullvad-vpn = {
     enable = true;
-    package = pkgs.mullvad-vpn;
+    gui.enable = true;
   };
 
   system.stateVersion = "22.05";

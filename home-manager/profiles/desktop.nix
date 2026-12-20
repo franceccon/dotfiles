@@ -124,7 +124,6 @@
     zoom-us
     mpv
     ffmpeg
-    framesh
     hex
     en-croissant
     kaya-go
@@ -145,7 +144,6 @@
     rex-rune-bin
     little-arms
     # photo
-    nufraw-thumbnailer
     art
     darktable
   ];
@@ -153,6 +151,7 @@
   # Setup X11 session.
   xsession.enable = true;
   home.pointerCursor = {
+    enable = true;
     package = pkgs.phinger-cursors;
     name = "phinger-cursors-light";
     size = 32;
@@ -320,7 +319,7 @@
 
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    platformTheme.name = "gtk3";
   };
 
   services.redshift = {
