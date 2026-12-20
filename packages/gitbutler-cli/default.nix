@@ -2,11 +2,11 @@
 
 stdenv.mkDerivation rec {
   name = "gitbutler-cli";
-  version = "0.23.5-3373";
+  version = "0.23.6-3406";
 
   src = fetchurl {
     url = "https://releases.gitbutler.com/releases/release/${version}/linux/x86_64/but";
-    sha256 = "sha256-Xkx0YgESHuw77eQeZUDWbzQePm0Fx7oIdENd/XpCIko=";
+    sha256 = "sha256-aNFSngS5NNsPgruhjOBASdnwckGr+eLRfv67ZoRYllk=";
   };
 
   nativeBuildInputs = with pkgs; [
