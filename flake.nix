@@ -166,6 +166,7 @@
             zed-editor-bin = pkgs.zed-editor-bin;
             secretspec = pkgs.secretspec;
             apalache = pkgs.apalache;
+            specular = pkgs.specular;
             quint = pkgs.quint;
             gitbutler-cli = pkgs.gitbutler-cli;
             motherduck-cli = pkgs.motherduck-cli;

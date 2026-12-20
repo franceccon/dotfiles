@@ -80,6 +80,7 @@
     skopeo
     kubectl
     apalache
+    specular
     duckdb
     motherduck-cli
     bruno

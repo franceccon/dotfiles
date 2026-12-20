@@ -43,6 +43,7 @@ self: super: {
   };
 
   apalache = super.callPackage ../packages/apalache { };
+  specular = super.callPackage ../packages/specular { };
   aptakube = super.callPackage ../packages/aptakube { };
   gitbutler-cli = super.callPackage ../packages/gitbutler-cli { };
   motherduck-cli = super.callPackage ../packages/motherduck-cli { };
