@@ -172,7 +172,6 @@
             motherduck-cli = pkgs.motherduck-cli;
             aptakube = pkgs.aptakube;
             ghostty = pkgs.ghostty;
-            amp-cli = pkgs.amp-cli;
             # fonts
             berkeley-mono = pkgs.berkeley-mono;
             # office

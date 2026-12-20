@@ -13,7 +13,6 @@
       zed.enable = true;
       k9s.enable = true;
       ghostty.enable = true;
-      ampcode.enable = true;
     };
     i18n.enable = true;
   };
