@@ -168,6 +168,7 @@
             apalache = pkgs.apalache;
             quint = pkgs.quint;
             gitbutler-cli = pkgs.gitbutler-cli;
+            motherduck-cli = pkgs.motherduck-cli;
             aptakube = pkgs.aptakube;
             ghostty = pkgs.ghostty;
             amp-cli = pkgs.amp-cli;

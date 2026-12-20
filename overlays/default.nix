@@ -45,6 +45,7 @@ self: super: {
   apalache = super.callPackage ../packages/apalache { };
   aptakube = super.callPackage ../packages/aptakube { };
   gitbutler-cli = super.callPackage ../packages/gitbutler-cli { };
+  motherduck-cli = super.callPackage ../packages/motherduck-cli { };
 
   # desktop + eye candy
   mailspring = super.callPackage ../packages/mailspring { };

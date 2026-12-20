@@ -81,6 +81,7 @@
     kubectl
     apalache
     duckdb
+    motherduck-cli
     bruno
     hotspot
     fblog
