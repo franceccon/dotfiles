@@ -45,6 +45,7 @@ in
       gnome-tweaks
 
       wineWow64Packages.waylandFull
+      pipewire.jack
       # uv
       # config.boot.kernelPackages.perf
     ];
@@ -188,7 +189,6 @@ in
     services.pipewire = {
       enable = true;
       pulse.enable = true;
-      jack.enable = true;
     };
 
     programs.bcc.enable = true;

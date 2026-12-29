@@ -13,9 +13,11 @@ in
       uid = 1000;
       home = "/home/fra";
       createHome = true;
-      shell = pkgs.bash;
+      shell = pkgs.nushell;
       extraGroups = [ "wheel" "podman" "networkmanager" "audio" "dialout" "libvirtd" ];
     };
+
+    environment.shells = [ pkgs.nushell ];
 
     programs.bash = {
       completion.enable = true;

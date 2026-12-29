@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -63,6 +63,34 @@
   hardware.amdgpu = {
     opencl.enable = true;
   };
+
+  # Workaround for linux-firmware 20261224 regression breaking QCNFA765 (WCN6855 hw2.1)
+  # MHI power-up (-110). Pin WCN6855 firmware back to 20261124.
+  hardware.firmware = lib.mkBefore [
+    (pkgs.runCommand "ath11k-wcn6855-firmware-20261124" { } ''
+      mkdir -p $out/lib/firmware/ath11k/WCN6855/hw2.0/nfa765
+      mkdir -p $out/lib/firmware/ath11k/WCN6855/hw2.1/nfa765
+
+      cp ${pkgs.fetchurl {
+        url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/ath11k/WCN6855/hw2.0/amss.bin";
+        hash = "sha256-4Ssj3cS40tKhCmUaXW/c0A9g/K6ITSz12tF2JyEfzf0=";
+      }} $out/lib/firmware/ath11k/WCN6855/hw2.0/amss.bin
+
+      cp ${pkgs.fetchurl {
+        url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/ath11k/WCN6855/hw2.0/board-2.bin";
+        hash = "sha256-OpLeWFCe4T1BckGmsXvkRvo7D6k4xMvYSSsb4lrg9Kc=";
+      }} $out/lib/firmware/ath11k/WCN6855/hw2.0/board-2.bin
+
+      cp ${pkgs.fetchurl {
+        url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/ath11k/QCA6698AQ/hw2.1/amss.bin";
+        hash = "sha256-jLXmOHfHz9xQAqfSi8XX99IDaBg+b5OxLJd7/QNRx7c=";
+      }} $out/lib/firmware/ath11k/WCN6855/hw2.0/nfa765/amss.bin
+
+      ln -s ../hw2.0/amss.bin $out/lib/firmware/ath11k/WCN6855/hw2.1/amss.bin
+      ln -s ../hw2.0/board-2.bin $out/lib/firmware/ath11k/WCN6855/hw2.1/board-2.bin
+      ln -s ../../hw2.0/nfa765/amss.bin $out/lib/firmware/ath11k/WCN6855/hw2.1/nfa765/amss.bin
+    '')
+  ];
 
   # fingerprint
   services.fprintd = {

@@ -31,16 +31,6 @@ self: super: {
       hash = "sha256-48k3UKeT8qjRRLrf5yqmxULIynD6FgXiW063VEoTqmU=";
     };
   });
-  zed-editor-bin = super.callPackage ../packages/zed-editor-bin { };
-  zed-editor-fhs = self.buildFHSEnv {
-    name = "zed";
-    targetPkgs =
-      pkgs: with pkgs; [
-        zed-editor-bin
-      ];
-    runScript = "zed";
-  };
-
   apalache = super.callPackage ../packages/apalache { };
   specular = super.callPackage ../packages/specular { };
   aptakube = super.callPackage ../packages/aptakube { };
@@ -55,7 +45,6 @@ self: super: {
   little-arms = super.callPackage ../packages/little-arms { };
   kaya-go = super.callPackage ../packages/kaya-go { };
   katrain = super.callPackage ../packages/katrain { };
-  darktable = super.callPackage ../packages/darktable { withAi = true; };
   # fonts
   berkeley-mono = super.callPackage ../packages/berkeley-mono { };
   # pragmata-pro = super.callPackage ../packages/pragmata-pro { };

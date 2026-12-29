@@ -19,7 +19,6 @@
 
   home.packages = with pkgs; [
     # nix
-    any-nix-shell
     nil
 
     # system
@@ -270,6 +269,7 @@
 
   programs.direnv = {
     enable = true;
+    enableNushellIntegration = true;
     nix-direnv = {
       enable = true;
     };
@@ -289,6 +289,7 @@
   programs.zoxide = {
     enable = true;
     enableBashIntegration = true;
+    enableNushellIntegration = true;
     options = [
       "--cmd j"
     ];
@@ -367,6 +368,7 @@
 
   services.gpg-agent = {
     enable = true;
+    enableNushellIntegration = true;
 
     # https://github.com/drduh/config/blob/master/gpg-agent.conf
     defaultCacheTtl = 60;
@@ -394,7 +396,7 @@
     };
   };
 
-  home.sessionVariables = {
+  systemd.user.sessionVariables = {
     NIXPKGS_ALLOW_UNFREE = "1";
     NIXPKGS_ALLOW_INSECURE = "1";
     DEFAULT_BROWSER = "${pkgs.google-chrome}/bin/google-chrome-stable";

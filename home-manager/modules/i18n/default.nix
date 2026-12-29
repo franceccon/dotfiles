@@ -7,7 +7,7 @@ in
   options.fra.i18n.enable = mkEnableOption "i18n";
 
   config = mkIf cfg.enable {
-    home.sessionVariables = {
+    systemd.user.sessionVariables = {
       GTK_IM_MODULE = "xim";
       QT_IM_MODULE = "xim";
       XMODIFIERS = "@im=ibus";

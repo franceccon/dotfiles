@@ -12,6 +12,8 @@ in
     ];
   };
 
+  fra.programs.nushell.enable = true;
+
   # include man pages
   manual.manpages.enable = true;
 
@@ -19,21 +21,17 @@ in
     EDITOR = editor;
     MADNESS_ALLOW_LDD = "1";
     PAGER = "less -FRX";
-    DIFFPROG = "zed -n -w --diff";
+    DIFFPROG = "zeditor -n -w --diff";
+    NIX_SHELL_PRESERVE_PROMPT = "1";
   };
 
   home = {
     packages = [
       pkgs.agenix
       pkgs.htop
+      pkgs.pciutils
       pkgs.unzip
     ];
-
-    sessionVariables = {
-      NIX_SHELL_PRESERVE_PROMPT = 1;
-      EDITOR = editor;
-      MADNESS_ALLOW_LDD = "1";
-    };
 
     stateVersion = "22.05";
   };

@@ -163,7 +163,6 @@
           packages = flake-utils.lib.flattenTree {
             hello-custom = pkgs.hello-custom;
             # devtools
-            zed-editor-bin = pkgs.zed-editor-bin;
             secretspec = pkgs.secretspec;
             apalache = pkgs.apalache;
             specular = pkgs.specular;
@@ -183,7 +182,6 @@
             little-arms = pkgs.little-arms;
             kaya-go = pkgs.kaya-go;
             katrain = pkgs.katrain;
-            darktable = pkgs.darktable;
           };
         }
       )
