@@ -4,7 +4,6 @@
 
   fra = {
     programs = {
-      bash.enable = true;
       gnome.enable = true;
       neovim.enable = true;
       obs-studio.enable = true;

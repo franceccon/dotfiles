@@ -17,7 +17,12 @@ in
       extraGroups = [ "wheel" "podman" "networkmanager" "audio" "dialout" "libvirtd" ];
     };
 
-    environment.shells = [ pkgs.nushell ];
+    environment.shells = [
+      pkgs.nushell
+      pkgs.bashInteractive
+    ];
+
+    services.envfs.enable = true;
 
     programs.bash = {
       completion.enable = true;

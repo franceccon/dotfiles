@@ -12,6 +12,7 @@ in
     ];
   };
 
+  fra.programs.bash.enable = true;
   fra.programs.nushell.enable = true;
 
   # include man pages
