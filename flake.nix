@@ -169,6 +169,7 @@
             quint = pkgs.quint;
             gitbutler-cli = pkgs.gitbutler-cli;
             motherduck-cli = pkgs.motherduck-cli;
+            pi-roam = pkgs.pi-roam;
             aptakube = pkgs.aptakube;
             ghostty = pkgs.ghostty;
             # fonts

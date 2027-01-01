@@ -9,6 +9,7 @@ self: super: {
   antigravity-cli = inputs.llm-agents.packages.${self.stdenv.hostPlatform.system}.antigravity-cli;
   ghostty = inputs.ghostty.packages.${self.stdenv.hostPlatform.system}.ghostty;
   opencode2 = inputs.llm-agents.packages.${self.stdenv.hostPlatform.system}.opencode2;
+  pi = inputs.llm-agents.packages.${self.stdenv.hostPlatform.system}.pi;
 
   # dev tools
   secretspec = super.secretspec.overrideAttrs (old: {
@@ -36,6 +37,7 @@ self: super: {
   aptakube = super.callPackage ../packages/aptakube { };
   gitbutler-cli = super.callPackage ../packages/gitbutler-cli { };
   motherduck-cli = super.callPackage ../packages/motherduck-cli { };
+  pi-roam = super.callPackage ../packages/pi-roam { };
 
   # desktop + eye candy
   mailspring = super.callPackage ../packages/mailspring { };

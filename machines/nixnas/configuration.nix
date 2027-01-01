@@ -1,4 +1,4 @@
-{ config, pkgs, flake-self, ... }:
+{ config, lib, pkgs, flake-self, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -45,7 +45,32 @@
   ];
 
   virtualisation.docker.enable = true;
-  users.users.fra.extraGroups = [ "docker" ];
+  users.users.fra = {
+    extraGroups = [ "docker" ];
+    linger = true;
+  };
+
+  # Pi Roam server (accessed via Pi Radius)
+  systemd.services.pi-roam = {
+    description = "Pi Roam server";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" "home-manager-fra.service" ];
+    environment = {
+      HOME = "/home/fra";
+      PATH = lib.mkForce "/run/wrappers/bin:/etc/profiles/per-user/fra/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin";
+    };
+    serviceConfig = {
+      Type = "simple";
+      User = "fra";
+      Group = "users";
+      WorkingDirectory = "/home/fra";
+      ExecStart = "${pkgs.pi-roam}/bin/pi-roam server";
+      Restart = "on-failure";
+      RestartSec = 5;
+      KillMode = "mixed";
+      TimeoutStopSec = 30;
+    };
+  };
 
   # Allow SSH access.
   services.openssh = {

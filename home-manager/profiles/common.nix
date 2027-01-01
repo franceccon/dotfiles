@@ -14,6 +14,7 @@ in
 
   fra.programs.bash.enable = true;
   fra.programs.nushell.enable = true;
+  fra.programs.pi.enable = true;
 
   # include man pages
   manual.manpages.enable = true;
@@ -29,7 +30,9 @@ in
   home = {
     packages = [
       pkgs.agenix
+      pkgs.antigravity-cli
       pkgs.htop
+      pkgs.opencode2
       pkgs.pciutils
       pkgs.unzip
     ];
